@@ -1,0 +1,10 @@
+{
+  "id": "f036c6ef-5875-4625-b4e9-1d733720f236",
+  "name": "Example Heart Beat Cron",
+  "description": "An example Heart Beat Cron job.",
+  "nodes": [
+    "/startEvent/0c395471-743f-4236-8178-43377c9296c6",
+    "/scriptTask/53f6451f-be07-4ea0-b4c7-22e97c159b0b",
+    "/endEvent/69c8bad9-d763-4f01-8d7b-12a876850764"
+  ]
+}
