@@ -31,6 +31,7 @@ The `wd` variable in the `fw-cli` configuration should then look something like 
 - [Example File Task](#example-file-task)
 - [Example FOLIO Login (JavaScript)](#example-folio-login-javascript)
 - [Example FOLIO Request Task](#example-folio-request-task)
+- [Example Heart Beat Cron](#example-heart_beat_cron)
 - [Example Input Task](#example-input-task)
 - [Example Request Task](#example-request-task)
 - [Example Script Request Task (Array)](#example-script-request-task-array)
@@ -382,6 +383,33 @@ curl -w '\n' --location --request POST 'http://gateway/events/example-folioreque
   --header 'X-Okapi-Tenant: diku' \
   --header 'X-Okapi-Token TOKEN_HERE' \
   --data-raw '{}'
+```
+
+
+### Example Heart Beat Cron
+
+**Workflow Name**: `example-heart_beat_cron`.
+
+This workflows runs on an interval
+
+These variables are required when **building** the workflow:
+
+| Variable Name         | Allowed Values  | Short Description
+| --------------------- | --------------- | -----------------
+| exampleHeartBeatCron  | Cron Expression | An expression, such as `0 * * * * ?` (once a minute).
+
+```sh
+fw config set exampleHeartBeatCron "0 * * * * ?"
+```
+
+These variables are available or required when **triggering** the workflow:
+
+| Variable Name    | Allowed Values | Short Description
+| ---------------- | -------------- | -----------------
+
+To build and activate:
+```sh
+fw deploy example-heart_beat_cron
 ```
 
 
