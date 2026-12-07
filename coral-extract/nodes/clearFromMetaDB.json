@@ -3,6 +3,6 @@
   "name": "Clear Coral Items in MetaDB",
   "deserializeAs": "DatabaseQueryTask",
   "designation": "metadb",
-  "query": "TRUNCATE TABLE mis.coral_extract",
+  "query": "TRUNCATE TABLE {{{schema_mis}}}.coral_extract",
   "asyncBefore": true
 }

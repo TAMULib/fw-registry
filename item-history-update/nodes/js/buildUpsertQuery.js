@@ -5,7 +5,7 @@ function sanitizeSql(str) {
   return str ? str.toString().replace(/'/g, "''") : '';
 }
 
-var sql = 'INSERT INTO mis.item_history (item_id, hist_charges, hist_browses, last_transaction) \nVALUES';
+var sql = 'INSERT INTO {{{schema_mis}}}.item_history (item_id, hist_charges, hist_browses, last_transaction) \nVALUES';
 
 for (var i = 0; i < itemHistory.length; i++) {
   var result = itemHistory[i];

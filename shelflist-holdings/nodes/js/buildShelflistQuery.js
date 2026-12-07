@@ -33,20 +33,19 @@ if (execution.getVariable('logLevel') === 'DEBUG') {
   print('updatedDateEnd = ' + varUpdatedDateEnd + '\n');
 }
 
-var from = 'folio_inventory.holdings_record__t__ holdings_ext'
-            + '\n\t\tINNER JOIN folio_inventory.instance__t__ instance_ext ON holdings_ext.instance_id = instance_ext.id'
-            + '\n\t\tINNER JOIN folio_derived.holdings_ext fd_holdings_ext ON holdings_ext.instance_id = fd_holdings_ext.instance_id'
-            + '\n\t\tINNER JOIN folio_derived.instance_ext fd_instance_ext ON holdings_ext.instance_id = fd_instance_ext.instance_id'
-            + '\n\t\tLEFT JOIN folio_derived.instance_contributors contribs ON holdings_ext.instance_id = contribs.instance_id'
-            + '\n\t\tLEFT JOIN folio_derived.instance_publication pubs ON holdings_ext.instance_id = pubs.instance_id'
-            + '\n\t\tLEFT JOIN folio_derived.instance_identifiers idents ON holdings_ext.instance_id = idents.instance_id'
-            + '\n\t\tLEFT JOIN folio_derived.instance_formats formats ON holdings_ext.instance_id = formats.instance_id'
-            + '\n\t\tLEFT JOIN folio_derived.instance_languages lan ON holdings_ext.instance_id = lan.instance_id'
-            + '\n\t\tLEFT JOIN folio_derived.instance_statistical_codes stat_codes ON holdings_ext.instance_id = stat_codes.instance_id'
-            + '\n\t\tLEFT JOIN folio_derived.holdings_statements hold_state ON holdings_ext.hrid = hold_state.holdings_hrid'
-            + '\n\t\tLEFT JOIN folio_derived.items_holdings_instances item_hold_in ON holdings_ext.instance_id = item_hold_in.instance_id'
+var from = '{{{schema_inventory}}}.holdings_record__t__ holdings_ext'
+            + '\n\t\tINNER JOIN {{{schema_inventory}}}.instance__t__ instance_ext ON holdings_ext.instance_id = instance_ext.id'
+            + '\n\t\tINNER JOIN {{{schema_derived}}}.holdings_ext fd_holdings_ext ON holdings_ext.instance_id = fd_holdings_ext.instance_id'
+            + '\n\t\tINNER JOIN {{{schema_derived}}}.instance_ext fd_instance_ext ON holdings_ext.instance_id = fd_instance_ext.instance_id'
+            + '\n\t\tLEFT JOIN {{{schema_derived}}}.instance_contributors contribs ON holdings_ext.instance_id = contribs.instance_id'
+            + '\n\t\tLEFT JOIN {{{schema_derived}}}.instance_publication pubs ON holdings_ext.instance_id = pubs.instance_id'
+            + '\n\t\tLEFT JOIN {{{schema_derived}}}.instance_identifiers idents ON holdings_ext.instance_id = idents.instance_id'
+            + '\n\t\tLEFT JOIN {{{schema_derived}}}.instance_formats formats ON holdings_ext.instance_id = formats.instance_id'
+            + '\n\t\tLEFT JOIN {{{schema_derived}}}.instance_languages lan ON holdings_ext.instance_id = lan.instance_id'
+            + '\n\t\tLEFT JOIN {{{schema_derived}}}.instance_statistical_codes stat_codes ON holdings_ext.instance_id = stat_codes.instance_id'
+            + '\n\t\tLEFT JOIN {{{schema_derived}}}.holdings_statements hold_state ON holdings_ext.hrid = hold_state.holdings_hrid'
+            + '\n\t\tLEFT JOIN {{{schema_derived}}}.items_holdings_instances item_hold_in ON holdings_ext.instance_id = item_hold_in.instance_id'
             + '\n\t\tLEFT JOIN item_detail item_detail ON holdings_ext.id = item_detail.holdings_id';
-
 var where = 'TRUE';
 
 var libraryNameArray = varLibraryName == null ? [] : JSON.parse(varLibraryName);
@@ -61,8 +60,8 @@ var normalizeArray = function (array) {
 if (libraryNameArray) {
   normalizeArray(libraryNameArray);
   if (libraryNameArray.length > 0) {
-    from += '\n\t\tLEFT JOIN folio_inventory.location__t__  publoc ON holdings_ext.permanent_location_id = publoc.id'
-          + '\n\t\tLEFT JOIN folio_inventory.loclibrary__t__ publib ON publoc.library_id = publib.id';
+    from += '\n\t\tLEFT JOIN {{{schema_inventory}}}.location__t__  publoc ON holdings_ext.permanent_location_id = publoc.id'
+          + '\n\t\tLEFT JOIN {{{schema_inventory}}}.loclibrary__t__ publib ON publoc.library_id = publib.id';
 
     where += '\n\t\tAND publib.name IN (\'' + libraryNameArray.join('\',\'') + '\')';
   }
@@ -74,7 +73,7 @@ if (locationDiscoveryDisplayNameArray) {
   normalizeArray(locationDiscoveryDisplayNameArray);
 
   if (locationDiscoveryDisplayNameArray.length > 0) {
-    from += '\n\t\tLEFT JOIN folio_inventory.location__t__  publoc ON fd_holdings_ext.permanent_location_name = publoc.name';
+    from += '\n\t\tLEFT JOIN {{{schema_inventory}}}.location__t__  publoc ON fd_holdings_ext.permanent_location_name = publoc.name';
 
     where += '\n\t\tAND publoc.discovery_display_name IN (\'' + locationDiscoveryDisplayNameArray.join('\',\'') + '\')';
   }
@@ -162,9 +161,9 @@ var shelflistQuery = '\n'
        + '\n\t\tSUM(item_hist.hist_browses) AS hist_browses,'
        + '\n\t\tMAX(item_hist.last_transaction) AS last_trans_date,'
        + '\n\t\tstring_agg(DISTINCT item_ext.material_type_name, \' || \'  ORDER BY item_ext.material_type_name ASC) AS item_material_type'
-       + '\n\tFROM folio_inventory.holdings_record__t__ holdings_ext'
-       + '\n\t\tLEFT JOIN folio_derived.item_ext item_ext ON holdings_ext.id :: uuid = item_ext.holdings_record_id ::uuid'
-       + '\n\t\tLEFT JOIN mis.item_history item_hist ON item_ext.item_id :: uuid = item_hist.item_id ::uuid'
+       + '\n\tFROM {{{schema_inventory}}}.holdings_record__t__ holdings_ext'
+       + '\n\t\tLEFT JOIN {{{schema_derived}}}.item_ext item_ext ON holdings_ext.id :: uuid = item_ext.holdings_record_id ::uuid'
+       + '\n\t\tLEFT JOIN {{{schema_mis}}}.item_history item_hist ON item_ext.item_id :: uuid = item_hist.item_id ::uuid'
        + '\n\tGROUP BY'
        + '\n\t\tholdings_ext.id'
        + '\n)'
@@ -211,7 +210,6 @@ var shelflistQuery = '\n'
        + '\n) AS superset'
        + '\nWHERE pub_rank = 1 AND author_rank = 1'
        + '\nORDER BY instance_hrid, holdings_hrid, author desc, identifier desc, begin_pub_date desc, format\n';
-
 if (execution.getVariable('logLevel') === 'DEBUG') {
   print('\nshelflistQuery = ' + shelflistQuery);
 }

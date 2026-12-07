@@ -16,6 +16,6 @@
     }
   ],
   "designation": "metadb",
-  "query": "INSERT INTO mis.coral_instances (coralid, instanceid) values (${coralItem.coralid}, '${instance.id}')",
+  "query": "INSERT INTO {{{schema_mis}}}.coral_instances (coralid, instanceid) values (${coralItem.coralid}, '${instance.id}')",
   "asyncBefore": true
 }
