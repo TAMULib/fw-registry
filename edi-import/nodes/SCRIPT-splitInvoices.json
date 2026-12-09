@@ -3,6 +3,5 @@
   "name": "Split Invoices",
   "description": "Split Invoices and add FOLIO Account Numbers.",
   "deserializeAs": "ScriptTask",
-  "scriptFormat": "javascript",
   "code": "splitInvoices.js"
 }

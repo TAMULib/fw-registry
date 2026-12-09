@@ -1,10 +1,8 @@
 {
   "id": "1494afb3-980c-4c74-b05e-ff30d53a4557",
-  "name": "Disconnect MetaDB",
-  "description": "Disconnect from the MetaDB",
+  "name": "Disconnect from MetaDB",
+  "description": "Disconnect from the MetaDB.",
   "deserializeAs": "DatabaseDisconnectTask",
-  "inputVariables": [],
-  "outputVariable": {},
-  "designation": "metadb",
+  "designation": "ediImportMetadb",
   "asyncBefore": true
 }

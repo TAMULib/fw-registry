@@ -1,89 +1,70 @@
 /**
- * Build the PUT body that stamps this invoice's FOLIO account number onto the
- * Data Import mapping profile fetched by the previous node.
+ * Point the mapping profile's invoice line account number rule at the account written into the EDI.
  *
- * Risk 2 (see plan): converter-storage's PUT /mappingProfiles/{id} expects a
- * MappingProfileUpdateDto wrapper { profile, addedRelations, deletedRelations }.
- * If the target tenant rejects that and wants the bare profile, set USE_UPDATE_DTO
- * to false below.
+ * splitInvoices.js writes the matched FOLIO account number into every invoice line as RFF+ZZZ:<account>, so the
+ * rule reads it with the segment expression RFF+ZZZ[2]. The rule is the same for every invoice and every run, so
+ * the profile does not change while Data Import jobs are running.
+ *
+ * The Data Import UI does not accept segment expressions in this field, which is why the workflow sets it here.
+ * If someone edits the profile in the UI, the next run sets the rule again.
+ *
+ * mod-di-converter-storage expects PUT /mappingProfiles/{id} to be wrapped as
+ * { profile, addedRelations, deletedRelations }.
  */
-var USE_UPDATE_DTO = true;
+const ACCOUNT_NUMBER_RULE = 'RFF+ZZZ[2]';
 
-// Set a value at a dot/bracket path, e.g. "mappingDetails.mappingFields[3].value".
-function setByPath(obj, path, value) {
-  var tokens = path.match(/[^.[\]]+/g) || [];
-  if (!tokens.length) {
-    return false;
-  }
-  var cur = obj;
-  for (var i = 0; i < tokens.length - 1; i++) {
-    var token = tokens[i];
-    if (cur[token] == null) {
-      cur[token] = /^\d+$/.test(tokens[i + 1]) ? [] : {};
-    }
-    cur = cur[token];
-  }
-  cur[tokens[tokens.length - 1]] = value;
-  return true;
+const varMappingProfileResponse = execution.getVariable('mappingProfileResponse');
+
+if (varMappingProfileResponse == null) {
+  throw new Error('The mapping profile could not be retrieved.');
 }
 
+const fetched = JSON.parse(String(varMappingProfileResponse));
+const profile = fetched.profile ? fetched.profile : fetched;
+
 /**
- * Default target: the invoice line "accountNumber" rule, nested under the
- * "invoiceLines" repeatable field (mappingFields[].subfields[].fields[]). The
- * top-level accountingCode/accountNo rules are deliberately not touched.
+ * Find the invoice line "accountNumber" rule, nested under the "invoiceLines" repeatable field.
+ *
+ * The invoice level accountingCode and accountNo rules are deliberately not touched.
  */
-function setAccountFieldByName(profile, value) {
-  var md = profile && profile.mappingDetails;
-  if (md && Array.isArray(md.mappingFields)) {
-    for (var i = 0; i < md.mappingFields.length; i++) {
-      var field = md.mappingFields[i];
-      if (field && field.name === 'invoiceLines' && Array.isArray(field.subfields)) {
-        for (var j = 0; j < field.subfields.length; j++) {
-          var fields = field.subfields[j].fields || [];
-          for (var k = 0; k < fields.length; k++) {
-            if (fields[k].name === 'accountNumber') {
-              fields[k].value = value;
-              return true;
-            }
-          }
-        }
+const findLineAccountNumberRule = mappingProfile => {
+  const mappingFields = mappingProfile.mappingDetails && mappingProfile.mappingDetails.mappingFields
+    ? mappingProfile.mappingDetails.mappingFields
+    : [];
+
+  for (const field of mappingFields) {
+    if (field.name !== 'invoiceLines' || !Array.isArray(field.subfields)) {
+      continue;
+    }
+
+    for (const subfield of field.subfields) {
+      const rule = (subfield.fields || []).find(candidate => candidate.name === 'accountNumber');
+
+      if (rule) {
+        return rule;
       }
     }
   }
-  return false;
+
+  return null;
+};
+
+const rule = findLineAccountNumberRule(profile);
+
+if (rule === null) {
+  throw new Error('The mapping profile ' + profile.id + ' has no invoice line accountNumber rule.');
 }
 
-var response = execution.getVariable('mappingProfileResponse');
-var responseJson;
-if (typeof response === 'string') {
-  responseJson = response;
-} else {
-  // Request responses can be Java Maps; their toString() is not JSON.
-  var ObjectMapper = Java.type('com.fasterxml.jackson.databind.ObjectMapper');
-  responseJson = new ObjectMapper().writeValueAsString(response);
-}
-var fetched = JSON.parse(responseJson);
-// GET may return the bare profile or a wrapper; normalize to the profile object.
-var profile = (fetched && fetched.profile) ? fetched.profile : fetched;
-
-var invoice = JSON.parse(inv);
-// Mapping expressions treat quoted text as a literal; blank means no mapping.
-var accountValue = invoice.account_number ? '"' + invoice.account_number + '"' : '';
-
-var path = execution.hasVariable('mappingProfileAccountNumberPath')
-  ? String(execution.getVariable('mappingProfileAccountNumberPath') || '').trim()
-  : '';
-
-var applied = path ? setByPath(profile, path, accountValue) : setAccountFieldByName(profile, accountValue);
-if (!applied) {
-  print('WARN: could not locate the mapping profile account-number field for invoice ' + invoice.invoice_number);
+if (execution.getVariable('logLevel') === 'DEBUG') {
+  print('\naccountNumber rule was: ' + rule.value + ', now: ' + ACCOUNT_NUMBER_RULE + '\n');
 }
 
-// Expose the per-invoice file name for the upload-definition request task.
-execution.setVariable('invoiceFileName', invoice.file_name);
+rule.value = ACCOUNT_NUMBER_RULE;
 
-var putBody = USE_UPDATE_DTO
-  ? { profile: profile, addedRelations: [], deletedRelations: [] }
-  : profile;
+const putBody = {
+  profile: profile,
+  addedRelations: [],
+  deletedRelations: []
+};
 
 execution.setVariable('mappingProfilePutBody', S(JSON.stringify(putBody)));

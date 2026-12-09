@@ -3,6 +3,5 @@
   "name": "Build Success Email",
   "description": "Build the after-action summary email from the EDI import report.",
   "deserializeAs": "ScriptTask",
-  "scriptFormat": "javascript",
   "code": "buildSuccessEmail.js"
 }

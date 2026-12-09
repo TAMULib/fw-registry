@@ -1,10 +1,10 @@
 {
   "id": "80aba13a-9f83-434c-9cf7-45b84646e542",
   "name": "Upload EDI File",
-  "description": "Upload the invoice EDI bytes into the upload definition's file.",
-  "deserializeAs": "RequestTask",
+  "description": "Upload the invoice EDI into the upload definition's file. This runs in the same transaction as Encode Invoice, so it can read the transient payload.",
+  "deserializeAs": "FolioRequestTask",
   "request": {
-    "url": "{{{okapi-url}}}/data-import/uploadDefinitions/${uploadDefinitionId}/files/${fileId}",
+    "url": "{{{gatewayUrl}}}/data-import/uploadDefinitions/${uploadDefinitionId}/files/${fileId}",
     "method": "POST",
     "contentType": "application/octet-stream",
     "accept": "application/json",
@@ -12,19 +12,15 @@
   },
   "inputVariables": [
     {
-      "key": "uploadDefinitionId",
-      "type": "PROCESS"
+      "key": "uploadDefinitionId"
     },
     {
-      "key": "fileId",
-      "type": "PROCESS"
+      "key": "fileId"
     },
     {
-      "key": "invoiceUploadBody",
-      "type": "PROCESS"
+      "key": "invoiceUploadBody"
     }
   ],
-  "headerOutputVariables": [],
   "outputVariable": {
     "key": "uploadDefinitionUploaded",
     "type": "PROCESS",

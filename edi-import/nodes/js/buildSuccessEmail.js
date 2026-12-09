@@ -1,9 +1,10 @@
 /**
  * Build the after-action summary email from the report assembled in splitInvoices.js.
  * processFiles is asynchronous, so this reports invoices SUBMITTED for import (and
- * which had no FOLIO account match), not confirmed-imported counts (see plan Risk 3).
+ * which had no FOLIO account match), not confirmed-imported counts (Data Import reports the final result).
  */
-var report = JSON.parse(ediImportReport);
+var varEdiImportReport = execution.getVariable('ediImportReport');
+var report = varEdiImportReport == null ? {} : JSON.parse(String(varEdiImportReport));
 
 var selectedCount = report.selected ? report.selected.length : 0;
 var matchedCount = report.matched ? report.matched.length : 0;

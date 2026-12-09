@@ -1,34 +1,34 @@
-// Pull the upload-definition id and file id from the create-upload-definition
-/*
- * Pull the upload-definition id and file id from the create-upload-definition
- * response, and prepare the EDI payload that gets uploaded next.
+/**
+ * Read the upload definition and file IDs from the create upload definition response, and prepare the EDI payload
+ * that is uploaded next.
+ *
+ * The payload is set as a transient variable because the engine cannot store string variables longer than 4000
+ * characters. The Upload EDI File node runs in the same transaction (no asyncBefore), so it can still read it.
  */
-var invoice = JSON.parse(inv);
-var responseValue = execution.getVariable('uploadDefinitionResponse');
-var responseJson;
-if (typeof responseValue === 'string') {
-  responseJson = responseValue;
-} else {
-  // Request responses can be Java Maps; their toString() is not JSON.
-  var ObjectMapper = Java.type('com.fasterxml.jackson.databind.ObjectMapper');
-  responseJson = new ObjectMapper().writeValueAsString(responseValue);
+const Variables = Java.type('org.operaton.bpm.engine.variable.Variables');
+
+const varInv = execution.getVariable('inv');
+const varUploadDefinitionResponse = execution.getVariable('uploadDefinitionResponse');
+
+if (varInv == null || varUploadDefinitionResponse == null) {
+  throw new Error('The invoice or the upload definition response is missing.');
 }
-var response = JSON.parse(responseJson);
 
-// The response may be the bare upload definition or wrapped under uploadDefinition.
-var uploadDefinition = response.fileDefinitions
-  ? response
-  : (response.uploadDefinition || response);
+const invoice = JSON.parse(String(varInv));
+const response = JSON.parse(String(varUploadDefinitionResponse));
 
-var fileDefinition = (uploadDefinition.fileDefinitions && uploadDefinition.fileDefinitions[0]) || {};
+/**
+ * The response may be the upload definition itself, or wrapped under uploadDefinition.
+ */
+const uploadDefinition = response.fileDefinitions ? response : (response.uploadDefinition || response);
+const fileDefinition = uploadDefinition.fileDefinitions && uploadDefinition.fileDefinitions.length > 0
+  ? uploadDefinition.fileDefinitions[0]
+  : null;
+
+if (!uploadDefinition.id || fileDefinition === null || !fileDefinition.id) {
+  throw new Error('The upload definition response for ' + invoice.file_name + ' has no upload definition or file ID.');
+}
 
 execution.setVariable('uploadDefinitionId', uploadDefinition.id);
 execution.setVariable('fileId', fileDefinition.id);
-
-/**
- * The EDI payload to upload. It is set as a transient variable because Camunda
- * cannot persist string variables longer than 4000 characters; the Upload EDI File
- * node runs in the same transaction (no asyncBefore) so it can still read it.
- */
-var Variables = Java.type('org.camunda.bpm.engine.variable.Variables');
 execution.setVariable('invoiceUploadBody', Variables.stringValue(invoice.edi, true));
