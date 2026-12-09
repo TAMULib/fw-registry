@@ -67,6 +67,7 @@ The [Workflow](https://github.com/folio-org/mod-workflow/) JSON files are templa
 - [Coral Extract](#coral-extract)
 - [DivIT Patron](#divit-patron)
 - [Duplicate Instance Report](#duplicate-instance-report)
+- [EDI Import](#edi-import)
 - [Electronic Resource](#electronic-resource)
 - [Evans Pres Report](#evans-pres-report)
 - [FOLIO Create Notes](#folio-create-notes)
@@ -400,6 +401,76 @@ fw deploy duplicate-instance-report
 To manually execute:
 ```sh
 fw run duplicate-instance-report
+```
+
+
+### EDI Import
+
+**Workflow Name**: `edi-import`.
+
+This workflow imports an **EDIFACT** invoice file into **FOLIO** using **Data Import**.
+
+1. The vendor's **FOLIO** account numbers are fetched from **MetaDB**.
+1. The file is split into one file per invoice (optionally only the invoices given in `invoiceNumbers`).
+1. Each invoice's account number (`RFF+API` under `NAD+BY`) is matched against the **FOLIO** account numbers. A match is used only when it is unique.
+1. A `0` *Service Charge* (`ALC` and `MOA+8`) is added to every invoice line that has none.
+1. The matched **FOLIO** account number is written into every invoice line as `RFF+ZZZ:<account number>`. Unmatched invoices are imported with a blank account number.
+1. The *Mapping Profile* invoice line **Account number** rule is set to `RFF+ZZZ[2]`, so that the rule reads the account number written into each line.
+1. Each invoice is uploaded and **Data Import** is started using the given *Job Profile*. The file name is `invoice_<account number>_<invoice number>.edi`, using the **FOLIO** account number when matched, or the invoice's own account number when not.
+
+At the end of this process, an e-mail is sent to the given destination address and the input file is deleted.
+
+The **Data Import** settings screen does not accept the `RFF+ZZZ[2]` expression in the invoice line **Account number** field, which is why the workflow sets it.
+Use a *Mapping Profile* dedicated to this workflow.
+If the *Mapping Profile* is edited in the settings screen, the **Account number** field must be given a valid value to save, and the next workflow run sets it back to `RFF+ZZZ[2]`.
+
+These variables are required when building the workflow:
+
+| Variable Name    | Allowed Values | Brief Description
+| ---------------- | -------------- | -----------------
+| gatewayUrl       | URL            | The FOLIO Gateway URL.
+| metadb-password  | string         | MetaDB login password.
+| metadb-url       | URL            | MetaDB URL.
+| metadb-user      | string         | MetaDB login username.
+
+These variables are required when running the workflow:
+
+| Variable Name    | Allowed Values | Brief Description
+| ---------------- | -------------- | -----------------
+| emailFrom        | e-mail address | The e-mail address of the sender.
+| emailTo          | e-mail address | The e-mail address of the recipient.
+| file             | file name      | The EDI invoice file to process.
+| invoiceNumbers   | string         | (Optional) Space or comma separated invoice numbers to import; all invoices are imported when not given.
+| jobProfileId     | UUID           | The Data Import Job Profile UUID.
+| jobProfileName   | string         | The Data Import Job Profile name.
+| mappingProfileId | UUID           | The Data Import invoice Mapping Profile UUID used by the Job Profile.
+| path             | directory path | The system directory where the EDI file is stored.
+
+```sh
+fw config set gatewayUrl ***
+fw config set metadb-password ***
+fw config set metadb-url ***
+fw config set metadb-user ***
+```
+
+To build and activate:
+```sh
+fw deploy edi-import
+```
+
+Trigger the workflow using an **HTTP** request, such as with **Curl**:
+```sh
+curl -w '\n' --location --request POST 'http://gateway/events/edi-import/start' \
+  --header 'Content-Type: multipart/form-data' \
+  --header 'X-Okapi-Tenant: diku' \
+  --header "X-Okapi-Token ${FOLIO_TOKEN}" \
+  --form 'emailFrom="me@example.com"' \
+  --form 'emailTo="you@example.com"' \
+  --form 'file=@"invoices.edi"' \
+  --form 'jobProfileId="2fdefaf6-e43c-41a9-89c9-61ce2ea3c38c"' \
+  --form 'jobProfileName="Example EDI Invoice Job Profile"' \
+  --form 'mappingProfileId="ca71f940-b493-4b85-b3c8-5a1c2c411e21"' \
+  --form 'path="/mnt/workflows/diku/edi-import"'
 ```
 
 
