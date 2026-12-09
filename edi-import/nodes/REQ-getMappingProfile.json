@@ -6,7 +6,8 @@
   "request": {
     "url": "{{{gatewayUrl}}}/data-import-profiles/mappingProfiles/${mappingProfileId}",
     "method": "GET",
-    "accept": "application/json"
+    "accept": "application/json",
+    "sendEmptyBody": false
   },
   "inputVariables": [
     {

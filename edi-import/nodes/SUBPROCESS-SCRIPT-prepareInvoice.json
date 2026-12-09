@@ -1,0 +1,7 @@
+{
+  "id": "3a21abdb-4348-4b46-ab7f-3db0de098b72",
+  "name": "Prepare Invoice",
+  "description": "Expose this invoice's file name for the upload definition request.",
+  "deserializeAs": "ScriptTask",
+  "code": "subprocessPrepareInvoice.js"
+}

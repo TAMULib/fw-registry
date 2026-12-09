@@ -8,13 +8,11 @@
     "method": "POST",
     "contentType": "application/json",
     "accept": "application/json",
-    "bodyTemplate": "{\"fileDefinitions\":[{\"name\":\"${inv.file_name}\"}]}"
+    "bodyTemplate": "{\"fileDefinitions\":[{\"name\":\"${invoiceFileName}\"}]}"
   },
   "inputVariables": [
     {
-      "key": "inv",
-      "spin": true,
-      "asJson": false
+      "key": "invoiceFileName"
     }
   ],
   "outputVariable": {
