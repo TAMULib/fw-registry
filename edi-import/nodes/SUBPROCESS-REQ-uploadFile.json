@@ -1,0 +1,30 @@
+{
+  "id": "80aba13a-9f83-434c-9cf7-45b84646e542",
+  "name": "Upload EDI File",
+  "description": "Upload the invoice EDI into the upload definition's file. This runs in the same transaction as Encode Invoice, so it can read the transient payload.",
+  "deserializeAs": "FolioRequestTask",
+  "request": {
+    "url": "{{{gatewayUrl}}}/data-import/uploadDefinitions/${uploadDefinitionId}/files/${fileId}",
+    "method": "POST",
+    "contentType": "application/octet-stream",
+    "accept": "application/json",
+    "bodyTemplate": "${invoiceUploadBody}"
+  },
+  "inputVariables": [
+    {
+      "key": "uploadDefinitionId"
+    },
+    {
+      "key": "fileId"
+    },
+    {
+      "key": "invoiceUploadBody"
+    }
+  ],
+  "outputVariable": {
+    "key": "uploadDefinitionUploaded",
+    "type": "PROCESS",
+    "spin": true
+  },
+  "asyncBefore": false
+}

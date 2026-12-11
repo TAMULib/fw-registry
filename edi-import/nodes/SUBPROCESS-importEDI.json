@@ -1,0 +1,21 @@
+{
+  "id": "0eaa9d1e-e520-43a4-bcaa-dce2c3a6b0c6",
+  "name": "Import EDI Subprocess",
+  "description": "Upload each invoice as its own file and start Data Import for it.",
+  "type": "EMBEDDED",
+  "deserializeAs": "Subprocess",
+  "nodes": [
+    "/startEvent/8d4b2809-6992-45b8-b687-a8dd649f0a22",
+    "/scriptTask/3a21abdb-4348-4b46-ab7f-3db0de098b72",
+    "/folioRequestTask/5a40d70a-f064-460d-9cf1-61cc07b9ad32",
+    "/scriptTask/c1504d2f-620e-4fd2-bb1d-5c3bfa9e3da2",
+    "/folioRequestTask/80aba13a-9f83-434c-9cf7-45b84646e542",
+    "/folioRequestTask/845cd0fa-9ba7-4aa9-8d8d-1a5d023228e3",
+    "/endEvent/fda22fc8-2285-4827-87c8-9a89974090a0"
+  ],
+  "loopRef": {
+    "dataInputRefExpression": "${invoices.elements()}",
+    "inputDataName": "inv",
+    "parallel": false
+  }
+}
