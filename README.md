@@ -108,16 +108,18 @@ These variables are required when building and running the workflow:
 | locationName            | string         | A JSON Array of location names from the reporting table `item_ext`.
 | mis-catalog-reports-url | URL            | Catalog Reports URL (must not include a trailing slash).
 | path                    | directory path | The directory on the system where the files, like the CSV file, are stored within on the server and contain the `tenantPath` (include trailing slash after the directory).
+| schema_derived          | string         | Schema name for derived, such as `folio_derived`.
 | startRange              | string         | Start Range of call number.
 
 This utilizes **MetaDB** to get the query result which gets written to: */mnt/workflows/tamu/books-call-number* path.
 
 ```sh
 fw config set bcnMailFrom ***
+fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
-fw config set metadb-password ***
 fw config set mis-catalog-reports-url https://localhost/catalog_reports/site
+fw config set schema_derived ***
 ```
 
 To build and activate:
@@ -150,13 +152,17 @@ These variables are required when building and running the workflow:
 | metadb-password      | string         | MetaDB login password.
 | metadb-url           | URL            | MetaDB URL.
 | metadb-user          | string         | MetaDB login username.
+| schema_audit         | string         | Schema name for inventory, such as `folio_audit`.
+| schema_inventory     | string         | Schema name for inventory, such as `folio_inventory`.
 
 ```sh
+fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
-fw config set metadb-password ***
 fw config set circ-fines-mail-from ***
 fw config set circ-fines-mail-to ***
+fw config set schema_audit ***
+fw config set schema_inventory ***
 ```
 
 To build and activate:
@@ -302,6 +308,7 @@ The following variables are required when building and running the workflow:
 | metadb-password | string         | MetaDB login password.
 | metadb-url      | URL            | MetaDB URL.
 | metadb-user     | string         | MetaDB login username.
+| schema_mis      | string         | Schema name for mis, such as `mis`.
 
 ```sh
 fw config set coral-url ***
@@ -309,6 +316,7 @@ fw config set gatewayUrl ***
 fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
+fw config set schema_mis ***
 ```
 
 To build and activate:
@@ -330,20 +338,26 @@ This is a scheduled workflow.
 
 These variables are required when building and running the workflow:
 
-| Variable Name       | Allowed Values | Brief Description
-| ------------------- | -------------- | -----------------
-| divit-password      | string         | DivIt login password.
-| divit-url           | URL            | DivIt URL.
-| divit-user          | string         | DivIt login username.
-| gatewayUrl          | URL            | The FOLIO Gateway URL.
-| overridePatronEmail | string or null | Forcibly replace all e-mails with this (for testing and debugging only).
+| Variable Name          | Allowed Values | Brief Description
+| ---------------------- | -------------- | -----------------
+| divit-password         | string         | DivIt login password.
+| divit-url              | URL            | DivIt URL.
+| divit-user             | string         | DivIt login username.
+| gatewayUrl             | URL            | The FOLIO Gateway URL.
+| overridePatronEmail    | string or null | Forcibly replace all e-mails with this (for testing and debugging only).
+| schema_itsql_crosswalk | string         | Schema name for itsql server crosswalk, such as `dbo`.
+| schema_itsql_patron    | string         | Schema name for itsql server patron, such as `patron`.
+| server_itsql           | string         | Schema name for itsql, such as `itsql`.
 
 ```sh
+fw config set divit-password ***
 fw config set divit-url ***
 fw config set divit-user ***
-fw config set divit-password ***
 fw config set gatewayUrl ***
 fw config set overridePatronEmail ***
+fw config set schema_itsql_crosswalk ***
+fw config set schema_itsql_patron ***
+fw config set server_itsql ***
 ```
 
 To build and activate:
@@ -377,20 +391,22 @@ These variables are required when building and running the workflow:
 
 | Variable Name                  | Allowed Values | Brief Description
 | ------------------------------ | -------------- | -----------------
+| duplicate-instance-report-from | e-mail address | The e-mail address of the report sender.
+| duplicate-instance-report-to   | e-mail address | The e-mail address of the report recipient.
 | metadb-url                     | URL            | MetaDB URL.
 | metadb-user                    | string         | MetaDB login username.
 | metadb-password                | string         | MetaDB login password.
-| duplicate-instance-report-from | e-mail address | The e-mail address of the report sender.
-| duplicate-instance-report-to   | e-mail address | The e-mail address of the report recipient.
+| schema_derived                 | string         | Schema name for derived, such as `folio_derived`.
 
 The scheduled event is for **12:00 AM UTC**, on the first of the month, only in January, April, July, and October.
 
 ```sh
-fw config set metadb-url ***
-fw config set metadb-user ***
-fw config set metadb-password ***
 fw config set duplicate-instance-report-from ***
 fw config set duplicate-instance-report-to ***
+fw config set metadb-password ***
+fw config set metadb-url ***
+fw config set metadb-user ***
+fw config set schema_derived ***
 ```
 
 To build and activate:
@@ -486,12 +502,14 @@ These variables are required when building and running the workflow:
 | divit-url        | URL            | DivIt URL.
 | divit-user       | string         | DivIt login username.
 | e-resource-view  | string         | The name of the resource view.
+| schema_patron    | string         | Schema name for patron, such as `patron`.
 
 ```sh
-fw config set e-resource-view LIBRARY_ERESOURCES
 fw config set divit-url ***
 fw config set divit-user ***
 fw config set divit-password ***
+fw config set e-resource-view LIBRARY_ERESOURCES
+fw config set schema_patron ***
 ```
 
 To build and activate:
@@ -531,17 +549,19 @@ These variables are required when building and running the workflow:
 | metadb-url        | URL            | MetaDB URL.
 | metadb-user       | string         | MetaDB login username.
 | metadb-password   | string         | MetaDB login password.
+| schema_derived    | string         | Schema name for derived, such as `folio_derived`.
 
 This utilizes **MetaDB** to get the query result which gets written to: */mnt/workflows/tamu/evans-pres-repr* path.
 
 The scheduled event is for **8:00AM UTC** on the first day of every month.
 
 ```sh
-fw config set metadb-url ***
-fw config set metadb-user ***
-fw config set metadb-password ***
 fw config set evansPresReprFrom ***
 fw config set evansPresReprTo ***
+fw config set metadb-password ***
+fw config set metadb-url ***
+fw config set metadb-user ***
+fw config set schema_derived ***
 ```
 
 To build and activate:
@@ -569,25 +589,29 @@ At the end of this process, an e-mail is set to the given destination address.
 
 These variables are required when building and running the workflow:
 
-| Variable Name   | Allowed Values | Brief Description
-| --------------- | -------------- | -----------------
-| emailFrom       | e-mail address | The e-mail address of the sender.
-| emailTo         | e-mail address | The e-mail address of the recipient.
-| file            | file name      | The file path within the specified directory path representing the CSV file to process (do not prefix with a starting slash).
-| gatewayUrl      | URL            | The FOLIO Gateway URL.
-| itemNoteTypeId  | UUID           | The Item Note Type UUID to be used for the Note.
-| noteText        | string         | A message used as the Note.
-| metadb-password | string         | MetaDB login password.
-| metadb-url      | URL            | MetaDB URL.
-| metadb-user     | string         | MetaDB login username.
-| path            | directory path | The system directory where the CSV file is stored on the server that also contains the `tenantPath` (include trailing slash after the directory).
-| staffOnly       | boolean        | Designate whether or not this is a *Staff Only* note.
+| Variable Name    | Allowed Values | Brief Description
+| ---------------- | -------------- | -----------------
+| emailFrom        | e-mail address | The e-mail address of the sender.
+| emailTo          | e-mail address | The e-mail address of the recipient.
+| file             | file name      | The file path within the specified directory path representing the CSV file to process (do not prefix with a starting slash).
+| gatewayUrl       | URL            | The FOLIO Gateway URL.
+| itemNoteTypeId   | UUID           | The Item Note Type UUID to be used for the Note.
+| noteText         | string         | A message used as the Note.
+| metadb-password  | string         | MetaDB login password.
+| metadb-url       | URL            | MetaDB URL.
+| metadb-user      | string         | MetaDB login username.
+| path             | directory path | The system directory where the CSV file is stored on the server that also contains the `tenantPath` (include trailing slash after the directory).
+| schema_inventory | string         | Schema name for inventory, such as `folio_inventory`.
+| schema_mis       | string         | Schema name for mis, such as `mis`.
+| staffOnly        | boolean        | Designate whether or not this is a *Staff Only* note.
 
 ```sh
 fw config set gatewayUrl ***
 fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
+fw config set schema_inventory ***
+fw config set schema_mis ***
 ```
 
 To build and activate:
@@ -654,20 +678,22 @@ ISBN report to GOBI workflow. (Scheduled)
 
 These variables are required when building and running the workflow:
 
-| Variable Name   | Allowed Values | Brief Description
-| --------------- | -------------- | -----------------
-| gobi-mail-from  | e-mail address | The e-mail address of the sender.
-| gobi-mail-to    | e-mail address | The e-mail address of the recipient.
-| metadb-password | string         | MetaDB login password.
-| metadb-url      | URL            | MetaDB URL.
-| metadb-user     | string         | MetaDB login username.
+| Variable Name    | Allowed Values | Brief Description
+| ---------------- | -------------- | -----------------
+| gobi-mail-from   | e-mail address | The e-mail address of the sender.
+| gobi-mail-to     | e-mail address | The e-mail address of the recipient.
+| metadb-password  | string         | MetaDB login password.
+| metadb-url       | URL            | MetaDB URL.
+| metadb-user      | string         | MetaDB login username.
+| schema_inventory | string         | Schema name for inventory, such as `folio_inventory`.
 
 ```sh
-fw config set metadb-url ***
-fw config set metadb-user ***
-fw config set metadb-password ***
 fw config set gobi-mail-from ***
 fw config set gobi-mail-to ***
+fw config set metadb-password ***
+fw config set metadb-url ***
+fw config set metadb-user ***
+fw config set schema_inventory ***
 ```
 
 To build and activate:
@@ -692,11 +718,13 @@ These variables are required when building and running the workflow:
 | metadb-password | string         | MetaDB login password.
 | metadb-url      | URL            | MetaDB URL.
 | metadb-user     | string         | MetaDB login username.
+| schema_derived  | string         | Schema name for derived, such as `folio_derived`.
 
 ```sh
+fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
-fw config set metadb-password ***
+fw config set schema_derived ***
 ```
 
 To build and activate:
@@ -723,20 +751,22 @@ These variables are required when building and running the workflow:
 | Variable Name           | Allowed Values | Brief Description
 | ----------------------- | -------------- | -----------------
 | emailTo                 | e-mail address | The e-mail address of the recipient.
+| hegis                   | string         | A JSON Array of Hegis codes.
+| hegisPoEmailFrom        | e-mail address | The e-mail address of the sender.
 | metadb-password         | string         | MetaDB login password.
 | metadb-url              | URL            | MetaDB URL.
 | metadb-user             | string         | MetaDB login username.
 | mis-catalog-reports-url | URL            | Catalog Reports URL (must not include a trailing slash).
-| hegis                   | string         | A JSON Array of Hegis codes.
-| hegisPoEmailFrom        | e-mail address | The e-mail address of the sender.
 | poType                  | string         | The purchase order type.
+| schema_derived          | string         | Schema name for derived, such as `folio_derived`.
 | sysUnitCodes            | string         | A JSON Array of system unit codes.
 
 ```sh
-fw config set mis-catalog-reports-url https://localhost/catalog_reports/site
+fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
-fw config set metadb-password ***
+fw config set mis-catalog-reports-url https://localhost/catalog_reports/site
+fw config set schema_derived ***
 fw config set hegisPoEmailFrom ***
 ```
 
@@ -763,16 +793,22 @@ Item History Update Workflow.
 
 These variables are required when building and running the workflow:
 
-| Variable Name   | Allowed Values | Brief Description
-| --------------- | -------------- | -----------------
-| metadb-password | string         | MetaDB login password.
-| metadb-url      | URL            | MetaDB URL.
-| metadb-user     | string         | MetaDB login username.
+| Variable Name      | Allowed Values | Brief Description
+| ------------------ | -------------- | -----------------
+| metadb-password    | string         | MetaDB login password.
+| metadb-url         | URL            | MetaDB URL.
+| metadb-user        | string         | MetaDB login username.
+| schema_circulation | string         | Schema name for circulation, such as `folio_circulation`.
+| schema_derived     | string         | Schema name for derived, such as `folio_derived`.
+| schema_mis         | string         | Schema name for mis, such as `mis`.
 
 ```sh
+fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
-fw config set metadb-password ***
+fw config set schema_circulation ***
+fw config set schema_derived ***
+fw config set schema_mis ***
 ```
 
 To build and activate:
@@ -801,6 +837,7 @@ These variables are required when building and running the workflow:
 | divit-user           | string         | DivIt login username.
 | medsci-gps-zone-from | e-mail address | The e-mail address of the sender.
 | medsci-gps-zone-to   | e-mail address | The e-mail address of the recipient.
+| schema_patron        | string         | Schema name for patron, such as `patron`.
 
 ```sh
 fw config set divit-url ***
@@ -808,6 +845,7 @@ fw config set divit-user ***
 fw config set divit-password ***
 fw config set medsci-gps-zone-from ***
 fw config set medsci-gps-zone-to ***
+fw config set schema_patron ***
 ```
 
 To build and activate:
@@ -837,18 +875,20 @@ The scheduled event is for **12:00pm UTC**, which is **7:00am in CDT**.
 
 These variables are required when building and running the workflow:
 
-| Variable Name   | Allowed Values | Brief Description
-| --------------- | -------------- | -----------------
-| gatewayUrl      | URL            | The Gateway URL.
-| metadb-password | string         | MetaDB login password.
-| metadb-url      | URL            | MetaDB URL.
-| metadb-user     | string         | MetaDB login username.
+| Variable Name    | Allowed Values | Brief Description
+| ---------------- | -------------- | -----------------
+| gatewayUrl       | URL            | The Gateway URL.
+| metadb-password  | string         | MetaDB login password.
+| metadb-url       | URL            | MetaDB URL.
+| metadb-user      | string         | MetaDB login username.
+| schema_inventory | string         | Schema name for inventory, such as `folio_inventory`.
 
 ```sh
 fw config set gatewayUrl ***
+fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
-fw config set metadb-password ***
+fw config set schema_inventory ***
 ```
 
 To build and activate:
@@ -870,13 +910,16 @@ Extract for ORCID workflow.
 
 These variables are required when building and running the workflow:
 
-| Variable Name   | Allowed Values | Brief Description
-| --------------- | -------------- | -----------------
-| divit-password  | string         | DivIt login password.
-| divit-url       | URL            | DivIt URL.
-| divit-user      | string         | DivIt login username.
-| orcid-mail-from | e-mail address | The e-mail address of the sender.
-| orcid-mail-to   | e-mail address | The e-mail address of the recipient.
+| Variable Name          | Allowed Values | Brief Description
+| ---------------------- | -------------- | -----------------
+| divit-password         | string         | DivIt login password.
+| divit-url              | URL            | DivIt URL.
+| divit-user             | string         | DivIt login username.
+| orcid-mail-from        | e-mail address | The e-mail address of the sender.
+| orcid-mail-to          | e-mail address | The e-mail address of the recipient.
+| schema_itsql_crosswalk | string         | Schema name for itsql server crosswalk, such as `dbo`.
+| schema_itsql_patron    | string         | Schema name for itsql server patron, such as `patron`.
+| server_itsql           | string         | Schema name for itsql, such as `itsql`.
 
 ```sh
 fw config set divit-url ***
@@ -884,6 +927,8 @@ fw config set divit-user ***
 fw config set divit-password ***
 fw config set orcid-mail-from ***
 fw config set orcid-mail-to ***
+fw config set schema_itsql_patron ***
+fw config set server_itsql ***
 ```
 
 To build and activate:
@@ -981,11 +1026,13 @@ These variables are required when building and running the workflow:
 | metadb-password | string         | MetaDB login password.
 | metadb-url      | URL            | MetaDB URL.
 | metadb-user     | string         | MetaDB login username.
+| schema_derived  | string         | Schema name for derived, such as `folio_derived`.
 
 ```sh
+fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
-fw config set metadb-password ***
+fw config set schema_derived ***
 ```
 
 To build and activate:
@@ -1043,11 +1090,13 @@ These variables are required when building and running the workflow:
 | metadb-password | string         | MetaDB login password.
 | metadb-url      | URL            | MetaDB URL.
 | metadb-user     | string         | MetaDB login username.
+| schema_derived  | string         | Schema name for derived, such as `folio_derived`.
 
 ```sh
+fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
-fw config set metadb-password ***
+fw config set schema_derived ***
 ```
 
 To build and activate:
@@ -1078,9 +1127,9 @@ These variables are required when building and running the workflow:
 | metadb-user     | string         | MetaDB login username.
 
 ```sh
+fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
-fw config set metadb-password ***
 ```
 
 To build and activate:
@@ -1148,14 +1197,17 @@ These variables are required when building and running the workflow:
 | format                       | string         | A JSON Array of formats.
 | issuance                     | string         | An issuance name.
 | language                     | string         | A JSON Array of languages.
-| metadb-password              | string         | MetaDB login password.
-| metadb-url                   | URL            | MetaDB URL.
-| metadb-user                  | string         | MetaDB login username.
 | libraryName                  | string         | A JSON Array of library names.
 | locationDiscoveryDisplayName | string         | A JSON Array of location names.
 | locationName                 | string         | A JSON Array of location names.
+| metadb-password              | string         | MetaDB login password.
+| metadb-url                   | URL            | MetaDB URL.
+| metadb-user                  | string         | MetaDB login username.
 | mis-catalog-reports-url      | URL            | Catalog Reports URL (must not include a trailing slash).
 | resourceType                 | string         | A JSON Array of resource types.
+| schema_derived               | string         | Schema name for derived, such as `folio_derived`.
+| schema_inventory             | string         | Schema name for inventory, such as `folio_inventory`.
+| schema_mis                   | string         | Schema name for mis, such as `mis`.
 | suppressHoldings             | boolean        | Designate whether or not Holdings should be suppressed.
 | suppressInstance             | boolean        | Designate whether or not Instances should be suppressed.
 | updatedDateEnd               | string         | An updated end date.
@@ -1163,9 +1215,12 @@ These variables are required when building and running the workflow:
 
 ```sh
 fw config set mis-catalog-reports-url https://localhost/catalog_reports/site
+fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
-fw config set metadb-password ***
+fw config set schema_derived ***
+fw config set schema_inventory ***
+fw config set schema_mis ***
 ```
 
 To build and activate:
@@ -1197,23 +1252,29 @@ These variables are required when building and running the workflow:
 | emailFrom                    | e-mail address | The e-mail address of the sender.
 | emailTo                      | e-mail address | The e-mail address of the recipient.
 | itemStatus                   | string         | A JSON Array of Item statuses.
-| metadb-password              | string         | MetaDB login password.
-| metadb-url                   | URL            | MetaDB URL.
-| metadb-user                  | string         | MetaDB login username.
 | libraryName                  | string         | A JSON Array of library names.
 | loanType                     | string         | A JSON Array of loan types.
 | locationDiscoveryDisplayName | string         | A JSON Array of location names.
 | locationName                 | string         | A JSON Array of location names.
 | materialType                 | string         | A JSON Array of material types.
+| metadb-password              | string         | MetaDB login password.
+| metadb-url                   | URL            | MetaDB URL.
+| metadb-user                  | string         | MetaDB login username.
 | mis-catalog-reports-url      | URL            | Catalog Reports URL (must not include a trailing slash).
+| schema_derived               | string         | Schema name for derived, such as `folio_derived`.
+| schema_inventory             | string         | Schema name for inventory, such as `folio_inventory`.
+| schema_mis                   | string         | Schema name for mis, such as `mis`.
 | updatedDateEnd               | string         | An updated end date.
 | updatedDateStart             | string         | An updated start date.
 
 ```sh
 fw config set mis-catalog-reports-url https://localhost/catalog_reports/site
+fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
-fw config set metadb-password ***
+fw config set schema_derived ***
+fw config set schema_inventory ***
+fw config set schema_mis ***
 ```
 
 To build and activate:
