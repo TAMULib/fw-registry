@@ -152,6 +152,7 @@ These variables are required when building and running the workflow:
 | metadb-url           | URL            | MetaDB URL.
 | metadb-user          | string         | MetaDB login username.
 | schema_audit         | string         | Schema name for inventory, such as `folio_audit`.
+| schema_inventory     | string         | Schema name for inventory, such as `folio_inventory`.
 
 ```sh
 fw config set metadb-password ***
@@ -160,6 +161,7 @@ fw config set metadb-user ***
 fw config set circ-fines-mail-from ***
 fw config set circ-fines-mail-to ***
 fw config set schema_audit ***
+fw config set schema_inventory ***
 ```
 
 To build and activate:
@@ -344,7 +346,6 @@ These variables are required when building and running the workflow:
 | overridePatronEmail    | string or null | Forcibly replace all e-mails with this (for testing and debugging only).
 | schema_itsql_crosswalk | string         | Schema name for itsql server crosswalk, such as `dbo`.
 | schema_itsql_patron    | string         | Schema name for itsql server patron, such as `patron`.
-| schema_patron          | string         | Schema name for patron, such as `patron`.
 | server_itsql           | string         | Schema name for itsql, such as `itsql`.
 
 ```sh
@@ -355,7 +356,6 @@ fw config set gatewayUrl ***
 fw config set overridePatronEmail ***
 fw config set schema_itsql_crosswalk ***
 fw config set schema_itsql_patron ***
-fw config set schema_patron ***
 fw config set server_itsql ***
 ```
 
@@ -518,25 +518,29 @@ At the end of this process, an e-mail is set to the given destination address.
 
 These variables are required when building and running the workflow:
 
-| Variable Name   | Allowed Values | Brief Description
-| --------------- | -------------- | -----------------
-| emailFrom       | e-mail address | The e-mail address of the sender.
-| emailTo         | e-mail address | The e-mail address of the recipient.
-| file            | file name      | The file path within the specified directory path representing the CSV file to process (do not prefix with a starting slash).
-| gatewayUrl      | URL            | The FOLIO Gateway URL.
-| itemNoteTypeId  | UUID           | The Item Note Type UUID to be used for the Note.
-| noteText        | string         | A message used as the Note.
-| metadb-password | string         | MetaDB login password.
-| metadb-url      | URL            | MetaDB URL.
-| metadb-user     | string         | MetaDB login username.
-| path            | directory path | The system directory where the CSV file is stored on the server that also contains the `tenantPath` (include trailing slash after the directory).
-| staffOnly       | boolean        | Designate whether or not this is a *Staff Only* note.
+| Variable Name    | Allowed Values | Brief Description
+| ---------------- | -------------- | -----------------
+| emailFrom        | e-mail address | The e-mail address of the sender.
+| emailTo          | e-mail address | The e-mail address of the recipient.
+| file             | file name      | The file path within the specified directory path representing the CSV file to process (do not prefix with a starting slash).
+| gatewayUrl       | URL            | The FOLIO Gateway URL.
+| itemNoteTypeId   | UUID           | The Item Note Type UUID to be used for the Note.
+| noteText         | string         | A message used as the Note.
+| metadb-password  | string         | MetaDB login password.
+| metadb-url       | URL            | MetaDB URL.
+| metadb-user      | string         | MetaDB login username.
+| path             | directory path | The system directory where the CSV file is stored on the server that also contains the `tenantPath` (include trailing slash after the directory).
+| schema_inventory | string         | Schema name for inventory, such as `folio_inventory`.
+| schema_mis       | string         | Schema name for mis, such as `mis`.
+| staffOnly        | boolean        | Designate whether or not this is a *Staff Only* note.
 
 ```sh
 fw config set gatewayUrl ***
 fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
+fw config set schema_inventory ***
+fw config set schema_mis ***
 ```
 
 To build and activate:
@@ -800,18 +804,20 @@ The scheduled event is for **12:00pm UTC**, which is **7:00am in CDT**.
 
 These variables are required when building and running the workflow:
 
-| Variable Name   | Allowed Values | Brief Description
-| --------------- | -------------- | -----------------
-| gatewayUrl      | URL            | The Gateway URL.
-| metadb-password | string         | MetaDB login password.
-| metadb-url      | URL            | MetaDB URL.
-| metadb-user     | string         | MetaDB login username.
+| Variable Name    | Allowed Values | Brief Description
+| ---------------- | -------------- | -----------------
+| gatewayUrl       | URL            | The Gateway URL.
+| metadb-password  | string         | MetaDB login password.
+| metadb-url       | URL            | MetaDB URL.
+| metadb-user      | string         | MetaDB login username.
+| schema_inventory | string         | Schema name for inventory, such as `folio_inventory`.
 
 ```sh
 fw config set gatewayUrl ***
 fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
+fw config set schema_inventory ***
 ```
 
 To build and activate:
@@ -842,7 +848,6 @@ These variables are required when building and running the workflow:
 | orcid-mail-to          | e-mail address | The e-mail address of the recipient.
 | schema_itsql_crosswalk | string         | Schema name for itsql server crosswalk, such as `dbo`.
 | schema_itsql_patron    | string         | Schema name for itsql server patron, such as `patron`.
-| schema_patron          | string         | Schema name for patron, such as `patron`.
 | server_itsql           | string         | Schema name for itsql, such as `itsql`.
 
 ```sh
@@ -851,9 +856,7 @@ fw config set divit-user ***
 fw config set divit-password ***
 fw config set orcid-mail-from ***
 fw config set orcid-mail-to ***
-fw config set schema_itsql_crosswalk ***
 fw config set schema_itsql_patron ***
-fw config set schema_patron ***
 fw config set server_itsql ***
 ```
 
@@ -1131,6 +1134,8 @@ These variables are required when building and running the workflow:
 | metadb-user                  | string         | MetaDB login username.
 | mis-catalog-reports-url      | URL            | Catalog Reports URL (must not include a trailing slash).
 | resourceType                 | string         | A JSON Array of resource types.
+| schema_derived               | string         | Schema name for derived, such as `folio_derived`.
+| schema_inventory             | string         | Schema name for inventory, such as `folio_inventory`.
 | schema_mis                   | string         | Schema name for mis, such as `mis`.
 | suppressHoldings             | boolean        | Designate whether or not Holdings should be suppressed.
 | suppressInstance             | boolean        | Designate whether or not Instances should be suppressed.
@@ -1142,6 +1147,8 @@ fw config set mis-catalog-reports-url https://localhost/catalog_reports/site
 fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
+fw config set schema_derived ***
+fw config set schema_inventory ***
 fw config set schema_mis ***
 ```
 
@@ -1184,6 +1191,7 @@ These variables are required when building and running the workflow:
 | metadb-user                  | string         | MetaDB login username.
 | mis-catalog-reports-url      | URL            | Catalog Reports URL (must not include a trailing slash).
 | schema_derived               | string         | Schema name for derived, such as `folio_derived`.
+| schema_inventory             | string         | Schema name for inventory, such as `folio_inventory`.
 | schema_mis                   | string         | Schema name for mis, such as `mis`.
 | updatedDateEnd               | string         | An updated end date.
 | updatedDateStart             | string         | An updated start date.
@@ -1194,6 +1202,7 @@ fw config set metadb-password ***
 fw config set metadb-url ***
 fw config set metadb-user ***
 fw config set schema_derived ***
+fw config set schema_inventory ***
 fw config set schema_mis ***
 ```
 
