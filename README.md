@@ -345,7 +345,7 @@ These variables are required when building and running the workflow:
 | divit-user             | string         | DivIt login username.
 | gatewayUrl             | URL            | The FOLIO Gateway URL.
 | overridePatronEmail    | string or null | Forcibly replace all e-mails with this (for testing and debugging only).
-| schema_itsql_crosswalk | string         | Schema name for itsql server crosswalk, such as `dbo`.
+| schema_itsql_dbo       | string         | Schema name for itsql server crosswalk, such as `dbo`.
 | schema_itsql_patron    | string         | Schema name for itsql server patron, such as `patron`.
 | server_itsql           | string         | Schema name for itsql, such as `itsql`.
 
@@ -355,7 +355,7 @@ fw config set divit-url ***
 fw config set divit-user ***
 fw config set gatewayUrl ***
 fw config set overridePatronEmail ***
-fw config set schema_itsql_crosswalk ***
+fw config set schema_itsql_dbo ***
 fw config set schema_itsql_patron ***
 fw config set server_itsql ***
 ```
@@ -917,7 +917,7 @@ These variables are required when building and running the workflow:
 | divit-user             | string         | DivIt login username.
 | orcid-mail-from        | e-mail address | The e-mail address of the sender.
 | orcid-mail-to          | e-mail address | The e-mail address of the recipient.
-| schema_itsql_crosswalk | string         | Schema name for itsql server crosswalk, such as `dbo`.
+| schema_itsql_dbo       | string         | Schema name for itsql server crosswalk, such as `dbo`.
 | schema_itsql_patron    | string         | Schema name for itsql server patron, such as `patron`.
 | server_itsql           | string         | Schema name for itsql, such as `itsql`.
 
