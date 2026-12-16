@@ -3,5 +3,5 @@
   "name": "Start",
   "description": "Start of Example Ruby ScriptTask Workflow.",
   "deserializeAs": "StartEvent",
-  "expression": "/events/example-scripttask-ruby/start"
+  "expression": "/workflow/events/example-scripttask-ruby/start"
 }

@@ -3,5 +3,5 @@
   "name": "Example Script then Request (Array) Workflow Start Trigger.",
   "description": "A REST Post end point for the Example Script and Request (Array).",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/example-script_and_request_array/start"
+  "pathPattern": "/workflow/events/example-script_and_request_array/start"
 }

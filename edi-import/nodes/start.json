@@ -4,5 +4,5 @@
   "description": "Start of the EDI Import Workflow.",
   "type": "MESSAGE_CORRELATION",
   "deserializeAs": "StartEvent",
-  "expression": "/events/edi-import/start"
+  "expression": "/workflow/events/edi-import/start"
 }

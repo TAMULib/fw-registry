@@ -3,5 +3,5 @@
   "name": "Start",
   "description": "Start of the TokenUtility (JS) workflow.",
   "deserializeAs": "StartEvent",
-  "expression": "/events/example-tokenutility-js/start"
+  "expression": "/workflow/events/example-tokenutility-js/start"
 }

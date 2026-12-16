@@ -3,5 +3,5 @@
   "name": "Example Ruby ScriptTask Start Trigger.",
   "description": "A REST Post end point for the Example Ruby ScriptTask.",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/example-scripttask-ruby/start"
+  "pathPattern": "/workflow/events/example-scripttask-ruby/start"
 }

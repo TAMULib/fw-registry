@@ -3,5 +3,5 @@
   "name": "Start",
   "description": "Start workflow to email list of checked out books by call number.",
   "deserializeAs": "StartEvent",
-  "expression": "/events/books-call-number/start"
+  "expression": "/workflow/events/books-call-number/start"
 }

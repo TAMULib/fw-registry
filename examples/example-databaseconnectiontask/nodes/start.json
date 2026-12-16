@@ -3,5 +3,5 @@
   "name": "Start",
   "description": "Start workflow to connect and disconnect from a database.",
   "deserializeAs": "StartEvent",
-  "expression": "/events/example-databaseconnectiontask/start"
+  "expression": "/workflow/events/example-databaseconnectiontask/start"
 }

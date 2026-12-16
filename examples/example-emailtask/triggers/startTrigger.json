@@ -3,5 +3,5 @@
   "name": "Example EmailTask Trigger",
   "description": "A REST Post end point for Example EmailTask.",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/example-emailtask/start"
+  "pathPattern": "/workflow/events/example-emailtask/start"
 }

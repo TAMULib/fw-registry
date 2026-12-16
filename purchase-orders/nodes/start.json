@@ -3,5 +3,5 @@
   "name": "Start",
   "description": "Start of purchase order workflow.",
   "deserializeAs": "StartEvent",
-  "expression": "/events/purchase-orders/start"
+  "expression": "/workflow/events/purchase-orders/start"
 }

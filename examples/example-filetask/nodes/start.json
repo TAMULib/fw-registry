@@ -3,5 +3,5 @@
   "name": "Start",
   "description": "Start of Example FileTask workflow.",
   "deserializeAs": "StartEvent",
-  "expression": "/events/example-filetask/start"
+  "expression": "/workflow/events/example-filetask/start"
 }

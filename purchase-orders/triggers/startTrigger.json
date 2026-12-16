@@ -3,5 +3,5 @@
   "name": "Purchase Order Start Trigger",
   "description": "Triggers the purchase order workflow via POST request",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/purchase-orders/start"
+  "pathPattern": "/workflow/events/purchase-orders/start"
 }

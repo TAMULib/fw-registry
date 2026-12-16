@@ -3,5 +3,5 @@
   "name": "FOLIO Hegis Purchase Order Workflow Trigger",
   "description": "Trigger for starting Hegis Purchase Order Workflow.",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/hegis-po/start"
+  "pathPattern": "/workflow/events/hegis-po/start"
 }

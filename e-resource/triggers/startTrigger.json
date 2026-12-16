@@ -2,5 +2,5 @@
   "id": "b30f50e8-945e-4fab-a3c6-90800c17dea6",
   "name": "E-resource Start Trigger",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/e-resource/start"
+  "pathPattern": "/workflow/events/e-resource/start"
 }

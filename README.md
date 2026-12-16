@@ -129,7 +129,7 @@ fw deploy books-call-number
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/books-call-number/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/books-call-number/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header "X-Okapi-Token ${FOLIO_TOKEN}" \
@@ -476,7 +476,7 @@ fw deploy edi-import
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/edi-import/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/edi-import/start' \
   --header 'Content-Type: multipart/form-data' \
   --header 'X-Okapi-Tenant: diku' \
   --header "X-Okapi-Token ${FOLIO_TOKEN}" \
@@ -524,7 +524,7 @@ fw run e-resource
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/e-resource/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/e-resource/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header "X-Okapi-Token ${FOLIO_TOKEN}" \
@@ -621,7 +621,7 @@ fw deploy create-notes
 
 Trigger the workflow using an **HTTP** request such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/create-notes/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/create-notes/start' \
   --header 'Content-Type: multipart/form-data' \
   --header 'X-Okapi-Tenant: diku' \
   --header "X-Okapi-Token ${FOLIO_TOKEN}" \
@@ -661,7 +661,7 @@ fw deploy create-tags
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/create-tags/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/create-tags/start' \
   --header 'Content-Type: multipart/form-data' \
   --header 'X-Okapi-Tenant: diku' \
   --header "X-Okapi-Token ${FOLIO_TOKEN}" \
@@ -777,7 +777,7 @@ fw deploy hegis-po
 
 Trigger the workflow using an **HTTP** request such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/hegis-po/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/hegis-po/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header "X-Okapi-Token ${FOLIO_TOKEN}" \
@@ -938,7 +938,7 @@ fw deploy orcid
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/orcid/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/orcid/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header "X-Okapi-Token ${FOLIO_TOKEN}" \
@@ -989,7 +989,7 @@ fw deploy purchase-orders
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/purchase-orders/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/purchase-orders/start' \
   --header 'Content-Type: multipart/form-data' \
   --header 'X-Okapi-Tenant: diku' \
   --header "X-Okapi-Token ${FOLIO_TOKEN}" \
@@ -1171,7 +1171,7 @@ fw deploy remove-books-from-nbs
 
 Trigger the workflow using an **HTTP** request such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/remove-books-from-nbs/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/remove-books-from-nbs/start' \
   --header 'Content-Type: multipart/form-data' \
   --header 'X-Okapi-Tenant: diku' \
   --header "X-Okapi-Token ${FOLIO_TOKEN}" \
@@ -1230,7 +1230,7 @@ fw deploy shelflist-holdings
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/shelflist-holdings/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/shelflist-holdings/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header "X-Okapi-Token ${FOLIO_TOKEN}" \
@@ -1284,7 +1284,7 @@ fw deploy shelflist-items
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/shelflist-items/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/shelflist-items/start' \
 --header 'Content-Type: application/json' \
 --header 'X-Okapi-Tenant: diku' \
 --header "X-Okapi-Token ${FOLIO_TOKEN}" \
