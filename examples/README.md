@@ -79,7 +79,7 @@ fw run example-compressfiletask-zip
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/example-compressfiletask-zip/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/example-compressfiletask-zip/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header 'X-Okapi-Token TOKEN_HERE' \
@@ -124,7 +124,7 @@ fw run example-databaseconnectiontask
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/example-databaseconnectiontask/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/example-databaseconnectiontask/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header 'X-Okapi-Token TOKEN_HERE' \
@@ -197,7 +197,7 @@ fw run example-databasequerytask
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/example-databasequerytask/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/example-databasequerytask/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header 'X-Okapi-Token TOKEN_HERE' \
@@ -239,7 +239,7 @@ fw run example-emailtask
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/example-emailtask/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/example-emailtask/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header 'X-Okapi-Token TOKEN_HERE' \
@@ -286,7 +286,7 @@ fw run example-filetask
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/example-filetask/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/example-filetask/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header 'X-Okapi-Token TOKEN_HERE' \
@@ -337,7 +337,7 @@ fw run example-foliologin-js
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/example-foliologin-js/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/example-foliologin-js/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header 'X-Okapi-Token TOKEN_HERE' \
@@ -378,7 +378,7 @@ fw run example-foliorequesttask
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/example-foliorequesttask/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/example-foliorequesttask/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header 'X-Okapi-Token TOKEN_HERE' \
@@ -457,7 +457,7 @@ fw run example-inputtask
 
 Trigger the workflow using an **HTTP** request such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/example-inputtask/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/example-inputtask/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku'
   --header 'X-Okapi-Token TOKEN_HERE' \
@@ -498,7 +498,7 @@ fw run example-requesttask
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/example-requesttask/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/example-requesttask/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header 'X-Okapi-Token TOKEN_HERE' \
@@ -539,7 +539,7 @@ fw run example-script_and_request_array
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/example-script_and_request_array/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/example-script_and_request_array/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header 'X-Okapi-Token TOKEN_HERE' \
@@ -580,7 +580,7 @@ fw run example-script_and_request_object
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/example-script_and_request_object/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/example-script_and_request_object/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header 'X-Okapi-Token TOKEN_HERE' \
@@ -621,7 +621,7 @@ fw run example-scripttask-js
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/example-scripttask-js/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/example-scripttask-js/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header 'X-Okapi-Token TOKEN_HERE' \
@@ -657,7 +657,7 @@ fw run example-scripttask-ruby
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl --location --request POST 'http://gateway/mod-workflow/events/example-scripttask-ruby/start' \
+curl --location --request POST 'http://gateway/mod-workflow/workflow/events/example-scripttask-ruby/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header 'X-Okapi-Token TOKEN_HERE' \
@@ -696,7 +696,7 @@ fw run example-tokenutility-js
 
 Trigger the workflow using an **HTTP** request, such as with **Curl**:
 ```sh
-curl -w '\n' --location --request POST 'http://gateway/events/example-tokenutility-js/start' \
+curl -w '\n' --location --request POST 'http://gateway/workflow/events/example-tokenutility-js/start' \
   --header 'Content-Type: application/json' \
   --header 'X-Okapi-Tenant: diku' \
   --header 'X-Okapi-Token TOKEN_HERE' \

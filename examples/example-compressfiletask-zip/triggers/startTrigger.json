@@ -3,5 +3,5 @@
   "name": "CompressFileTask Start Trigger",
   "description": "REST POST end point.",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/example-compressfiletask-zip/start"
+  "pathPattern": "/workflow/events/example-compressfiletask-zip/start"
 }

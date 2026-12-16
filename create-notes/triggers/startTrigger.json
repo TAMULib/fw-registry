@@ -3,5 +3,5 @@
   "name": "FOLIO Create Notes Workflow Start Trigger",
   "description": "Trigger for starting the FOLIO Create Notes Workflow.",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/create-notes/start"
+  "pathPattern": "/workflow/events/create-notes/start"
 }

@@ -2,5 +2,5 @@
   "id": "51ca1e76-10e8-4d27-b617-850af49947d9",
   "name": "Start",
   "deserializeAs": "StartEvent",
-  "expression": "/events/medsci-gps-zone/start"
+  "expression": "/workflow/events/medsci-gps-zone/start"
 }

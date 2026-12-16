@@ -3,5 +3,5 @@
   "name": "Start",
   "description": "Start of Example Script then Request (Object) Workflow.",
   "deserializeAs": "StartEvent",
-  "expression": "/events/example-script_and_request_object/start"
+  "expression": "/workflow/events/example-script_and_request_object/start"
 }

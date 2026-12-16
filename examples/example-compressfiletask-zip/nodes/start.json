@@ -3,5 +3,5 @@
   "name": "Start",
   "description": "Start of the CompressFileTask workflow.",
   "deserializeAs": "StartEvent",
-  "expression": "/events/example-compressfiletask-zip/start"
+  "expression": "/workflow/events/example-compressfiletask-zip/start"
 }

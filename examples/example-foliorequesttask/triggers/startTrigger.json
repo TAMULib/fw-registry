@@ -3,5 +3,5 @@
   "name": "Example FolioRequestTask Start Trigger",
   "description": "REST POST end point.",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/example-foliorequesttask/start"
+  "pathPattern": "/workflow/events/example-foliorequesttask/start"
 }

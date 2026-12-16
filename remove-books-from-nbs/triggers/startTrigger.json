@@ -2,5 +2,5 @@
   "id": "d431815a-e049-41fe-8ab1-08f1283f115b",
   "name": "Remove Books From NBS Workflow Start Trigger",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/remove-books-from-nbs/start"
+  "pathPattern": "/workflow/events/remove-books-from-nbs/start"
 }

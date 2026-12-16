@@ -3,5 +3,5 @@
   "name": "Start",
   "description": "Start workflow to email the generated hegis purchase order report.",
   "deserializeAs": "StartEvent",
-  "expression": "/events/hegis-po/start"
+  "expression": "/workflow/events/hegis-po/start"
 }

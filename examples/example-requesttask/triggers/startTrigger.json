@@ -3,5 +3,5 @@
   "name": "Example RequestTask Start Trigger",
   "description": "REST POST end point.",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/example-requesttask/start"
+  "pathPattern": "/workflow/events/example-requesttask/start"
 }
