@@ -3,5 +3,5 @@
   "name": "Start",
   "description": "Start Workflow to remove books from Evans NBS.",
   "deserializeAs": "StartEvent",
-  "expression": "/events/remove-books-from-nbs/start"
+  "expression": "/workflow/events/remove-books-from-nbs/start"
 }

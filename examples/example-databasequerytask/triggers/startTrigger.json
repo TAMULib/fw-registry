@@ -3,5 +3,5 @@
   "name": "Example DatabaseQueryTask Start Trigger",
   "description": "REST POST end point.",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/example-databasequerytask/start"
+  "pathPattern": "/workflow/events/example-databasequerytask/start"
 }

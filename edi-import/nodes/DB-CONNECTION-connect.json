@@ -1,0 +1,11 @@
+{
+  "id": "be091b7f-902b-45db-aa96-039546029b3c",
+  "name": "Connect to MetaDB",
+  "description": "Connect to the MetaDB, using a connection name that no other workflow shares.",
+  "deserializeAs": "DatabaseConnectionTask",
+  "designation": "ediImportMetadb",
+  "url": "{{{metadb-url}}}",
+  "username": "{{{metadb-user}}}",
+  "password": "{{{metadb-password}}}",
+  "asyncBefore": true
+}

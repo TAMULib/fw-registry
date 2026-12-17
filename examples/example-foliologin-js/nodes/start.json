@@ -3,5 +3,5 @@
   "name": "Start",
   "description": "Start of the FOLIO login (JS) workflow.",
   "deserializeAs": "StartEvent",
-  "expression": "/events/example-foliologin-js/start"
+  "expression": "/workflow/events/example-foliologin-js/start"
 }

@@ -3,5 +3,5 @@
   "name": "Start",
   "description": "Start Workflow to a given Note to Holdings (exclusive) or Items read in from a CSV file of IDs.",
   "deserializeAs": "StartEvent",
-  "expression": "/events/create-notes/start"
+  "expression": "/workflow/events/create-notes/start"
 }

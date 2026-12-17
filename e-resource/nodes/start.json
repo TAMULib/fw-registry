@@ -2,5 +2,5 @@
   "id": "b52f3c45-2ec3-45af-970a-a88048f6d1d2",
   "name": "Start",
   "deserializeAs": "StartEvent",
-  "expression": "/events/e-resource/start"
+  "expression": "/workflow/events/e-resource/start"
 }

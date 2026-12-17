@@ -2,5 +2,5 @@
   "id": "70533257-6cb8-4975-aadb-1324c8adf04e",
   "name": "Start",
   "deserializeAs": "StartEvent",
-  "expression": "/events/create-tags/start"
+  "expression": "/workflow/events/create-tags/start"
 }

@@ -2,5 +2,5 @@
   "id": "1c84dac5-6a26-4bcd-a89d-328920b0032f",
   "name": "Create Tags Start Trigger",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/create-tags/start"
+  "pathPattern": "/workflow/events/create-tags/start"
 }

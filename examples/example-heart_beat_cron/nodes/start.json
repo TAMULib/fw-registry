@@ -1,0 +1,9 @@
+{
+  "id": "0c395471-743f-4236-8178-43377c9296c6",
+  "name": "Start",
+  "description": "Start of Heart Beat Cron workflow.",
+  "type": "SCHEDULED",
+  "deserializeAs": "StartEvent",
+  "expression": "{{{exampleHeartBeatCron}}}"
+
+}

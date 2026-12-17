@@ -13,6 +13,6 @@
   "outputPath": "/mnt/workflows/${tenantId}/gobi/isbn-report-${timestamp}.tsv",
   "resultType": "TSV",
   "designation": "metadb",
-  "query": "SELECT DISTINCT split_part(identifiers->>'value', ' ', 1) AS isbn FROM folio_inventory.instance instances, jsonb_array_elements(jsonb->'identifiers') identifiers, folio_inventory.holdings_record holdings, folio_inventory.location locations WHERE current_date - cast( instances.\"jsonb\"->'metadata'->>'createdDate' AS date) < 32 AND identifiers->>'identifierTypeId' = '8261054f-be78-422d-bd51-4ed9f33c3422' AND instances.id = holdings.instanceid AND holdings.permanentlocationid = locations.id AND locations.\"jsonb\" ->> 'code' NOT LIKE '%pda%' AND locations.\"jsonb\" ->> 'code' != 'epod'",
+  "query": "SELECT DISTINCT split_part(identifiers->>'value', ' ', 1) AS isbn FROM {{{schema_inventory}}}.instance instances, jsonb_array_elements(jsonb->'identifiers') identifiers, {{{schema_inventory}}}.holdings_record holdings, {{{schema_inventory}}}.location locations WHERE current_date - cast( instances.\"jsonb\"->'metadata'->>'createdDate' AS date) < 32 AND identifiers->>'identifierTypeId' = '8261054f-be78-422d-bd51-4ed9f33c3422' AND instances.id = holdings.instanceid AND holdings.permanentlocationid = locations.id AND locations.\"jsonb\" ->> 'code' NOT LIKE '%pda%' AND locations.\"jsonb\" ->> 'code' != 'epod'",
   "asyncBefore": true
 }

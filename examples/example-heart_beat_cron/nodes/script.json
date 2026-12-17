@@ -1,0 +1,7 @@
+{
+  "id": "53f6451f-be07-4ea0-b4c7-22e97c159b0b",
+  "name": "Run Script",
+  "description": "Print a heart beat time stamp.",
+  "deserializeAs": "ScriptTask",
+  "code": "script.js"
+}

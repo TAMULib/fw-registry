@@ -3,5 +3,5 @@
   "name": "FOLIO Create Book Report Workflow Trigger",
   "description": "Trigger for starting Book Report Workflow.",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/books-call-number/start"
+  "pathPattern": "/workflow/events/books-call-number/start"
 }

@@ -2,5 +2,5 @@
   "id": "df2708c0-604a-4b43-ae26-186aed5954d4",
   "name": "Shelflist (items level) Report Trigger",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/shelflist-items/start"
+  "pathPattern": "/workflow/events/shelflist-items/start"
 }

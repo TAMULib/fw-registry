@@ -1,0 +1,25 @@
+{
+  "id": "3437aa0f-434a-4f88-a16b-f63e5cf6c459",
+  "name": "Put Mapping Profile",
+  "description": "Save the mapping profile with the invoice line account number rule.",
+  "deserializeAs": "FolioRequestTask",
+  "request": {
+    "url": "{{{gatewayUrl}}}/data-import-profiles/mappingProfiles/${mappingProfileId}",
+    "method": "PUT",
+    "contentType": "application/json",
+    "accept": "application/json",
+    "bodyTemplate": "${mappingProfilePutBody}"
+  },
+  "inputVariables": [
+    {
+      "key": "mappingProfileId"
+    },
+    {
+      "key": "mappingProfilePutBody",
+      "spin": true,
+      "asJson": true
+    }
+  ],
+  "outputVariable": {},
+  "asyncBefore": true
+}

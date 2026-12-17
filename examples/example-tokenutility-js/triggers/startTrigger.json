@@ -3,5 +3,5 @@
   "name": "TokenUtility (JS) Start Trigger",
   "description": "Start of the TokenUtility (JS) workflow.",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/example-tokenutility-js/start"
+  "pathPattern": "/workflow/events/example-tokenutility-js/start"
 }

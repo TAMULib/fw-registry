@@ -1,0 +1,7 @@
+{
+  "id": "c1504d2f-620e-4fd2-bb1d-5c3bfa9e3da2",
+  "name": "Encode Invoice",
+  "description": "Extract the upload definition and file IDs, and prepare the EDI payload for upload.",
+  "deserializeAs": "ScriptTask",
+  "code": "subprocessEncodeInvoice.js"
+}

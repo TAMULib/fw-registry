@@ -3,5 +3,5 @@
   "name": "Example FileTask Start Trigger",
   "description": "REST POST end point.",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/example-filetask/start"
+  "pathPattern": "/workflow/events/example-filetask/start"
 }

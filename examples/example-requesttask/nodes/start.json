@@ -3,5 +3,5 @@
   "name": "Start",
   "description": "Start of Example RequestTask workflow.",
   "deserializeAs": "StartEvent",
-  "expression": "/events/example-requesttask/start"
+  "expression": "/workflow/events/example-requesttask/start"
 }

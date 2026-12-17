@@ -3,5 +3,5 @@
   "name": "Example Javascript ScriptTask Start Trigger.",
   "description": "A REST Post end point for the Example Javascript ScriptTask.",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/example-scripttask-js/start"
+  "pathPattern": "/workflow/events/example-scripttask-js/start"
 }

@@ -2,5 +2,5 @@
   "id": "d85721b0-6722-11eb-a782-4d1a319181c0",
   "name": "ORCID Email Start Trigger",
   "deserializeAs": "EventTrigger",
-  "pathPattern": "/events/orcid/start"
+  "pathPattern": "/workflow/events/orcid/start"
 }
